@@ -1,5 +1,5 @@
-use crate::traits::SimilarityMetric;
 use crate::error::TextDistanceError;
+use crate::traits::SimilarityMetric;
 
 #[derive(Default)]
 pub struct JaroWinkler {
@@ -41,7 +41,11 @@ impl<T: PartialEq> SimilarityMetric<T> for JaroWinkler {
 
         let min_len = s1_len.min(s2_len);
         let max_len = s1_len.max(s2_len);
-        let search_range = if max_len == 0 { 0 } else { (max_len / 2).saturating_sub(1) };
+        let search_range = if max_len == 0 {
+            0
+        } else {
+            (max_len / 2).saturating_sub(1)
+        };
 
         let mut s1_flags = vec![false; s1_len];
         let mut s2_flags = vec![false; s2_len];
@@ -50,7 +54,7 @@ impl<T: PartialEq> SimilarityMetric<T> for JaroWinkler {
         for (i, s1_ch) in s1.iter().enumerate() {
             let low = i.saturating_sub(search_range);
             let hi = (i + search_range).min(s2_len.saturating_sub(1));
-            
+
             for j in low..=hi {
                 if !s2_flags[j] && s2[j] == *s1_ch {
                     s1_flags[i] = true;
@@ -85,7 +89,10 @@ impl<T: PartialEq> SimilarityMetric<T> for JaroWinkler {
         trans_count /= 2;
 
         let common = common_chars as f64;
-        let mut weight = (common / s1_len as f64 + common / s2_len as f64 + (common - trans_count as f64) / common) / 3.0;
+        let mut weight = (common / s1_len as f64
+            + common / s2_len as f64
+            + (common - trans_count as f64) / common)
+            / 3.0;
 
         if !self.winklerize || weight <= 0.7 {
             return Ok(weight);
@@ -109,7 +116,8 @@ impl<T: PartialEq> SimilarityMetric<T> for JaroWinkler {
             return Ok(weight);
         }
 
-        let tmp = (common_chars as f64 - p as f64 - 1.0) / (s1_len as f64 + s2_len as f64 - (p * 2) as f64 + 2.0);
+        let tmp = (common_chars as f64 - p as f64 - 1.0)
+            / (s1_len as f64 + s2_len as f64 - (p * 2) as f64 + 2.0);
         weight += (1.0 - weight) * tmp;
 
         Ok(weight)
@@ -122,6 +130,8 @@ impl<T: PartialEq> SimilarityMetric<T> for JaroWinkler {
 
 pub struct Jaro;
 impl Jaro {
+    /// Jaro is JaroWinkler with the Winkler prefix boost disabled.
+    #[allow(clippy::new_ret_no_self)]
     pub fn new() -> JaroWinkler {
         JaroWinkler::jaro()
     }

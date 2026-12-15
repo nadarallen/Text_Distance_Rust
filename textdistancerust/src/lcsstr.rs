@@ -1,5 +1,5 @@
-use crate::traits::SimilarityMetric;
 use crate::error::TextDistanceError;
+use crate::traits::SimilarityMetric;
 
 pub struct LcsStr;
 
@@ -11,7 +11,7 @@ impl Default for LcsStr {
 
 impl LcsStr {
     pub fn new() -> Self {
-        LcsStr::default()
+        LcsStr
     }
 }
 

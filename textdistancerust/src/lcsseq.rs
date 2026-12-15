@@ -1,5 +1,5 @@
-use crate::traits::SimilarityMetric;
 use crate::error::TextDistanceError;
+use crate::traits::SimilarityMetric;
 
 pub struct LcsSeq;
 
@@ -11,7 +11,7 @@ impl Default for LcsSeq {
 
 impl LcsSeq {
     pub fn new() -> Self {
-        LcsSeq::default()
+        LcsSeq
     }
 }
 

@@ -1,6 +1,6 @@
-use crate::traits::{DistanceMetric, SimilarityMetric};
 use crate::error::TextDistanceError;
 use crate::hamming::Hamming;
+use crate::traits::{DistanceMetric, SimilarityMetric};
 
 pub struct Mlipns {
     pub threshold: f64,

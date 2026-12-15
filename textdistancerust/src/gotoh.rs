@@ -1,5 +1,5 @@
-use crate::traits::SimilarityMetric;
 use crate::error::TextDistanceError;
+use crate::traits::SimilarityMetric;
 
 pub struct Gotoh {
     pub gap_open: f64,
@@ -28,7 +28,8 @@ impl<T: PartialEq> SimilarityMetric<T> for Gotoh {
 
         if (s1.is_empty() && !s2.is_empty()) || (!s1.is_empty() && s2.is_empty()) {
             return Err(TextDistanceError::InvalidParameter(
-                "Upstream Python implementation raises IndexError on asymmetric empty strings".to_string(),
+                "Upstream Python implementation raises IndexError on asymmetric empty strings"
+                    .to_string(),
             ));
         }
 
@@ -40,34 +41,32 @@ impl<T: PartialEq> SimilarityMetric<T> for Gotoh {
         let mut q_cur = vec![0.0; cols];
 
         d_prev[0] = 0.0;
-        p_prev[0] = std::f64::NEG_INFINITY;
-        q_prev[0] = std::f64::NEG_INFINITY;
-        
+        p_prev[0] = f64::NEG_INFINITY;
+        q_prev[0] = f64::NEG_INFINITY;
+
         for j in 1..cols {
-            d_prev[j] = std::f64::NEG_INFINITY;
-            p_prev[j] = std::f64::NEG_INFINITY;
+            d_prev[j] = f64::NEG_INFINITY;
+            p_prev[j] = f64::NEG_INFINITY;
             q_prev[j] = -self.gap_open - self.gap_ext * (j as f64 - 1.0);
         }
 
         for i in 1..rows {
-            d_cur[0] = std::f64::NEG_INFINITY;
+            d_cur[0] = f64::NEG_INFINITY;
             p_cur[0] = -self.gap_open - self.gap_ext * (i as f64 - 1.0);
-            q_cur[0] = std::f64::NEG_INFINITY;
-            
+            q_cur[0] = f64::NEG_INFINITY;
+
             for j in 1..cols {
                 let sim_val = if s1[i - 1] == s2[j - 1] { 1.0 } else { 0.0 };
-                
+
                 d_cur[j] = (d_prev[j - 1] + sim_val)
                     .max(p_prev[j - 1] + sim_val)
                     .max(q_prev[j - 1] + sim_val);
-                    
-                p_cur[j] = (d_prev[j] - self.gap_open)
-                    .max(p_prev[j] - self.gap_ext);
-                    
-                q_cur[j] = (d_cur[j - 1] - self.gap_open)
-                    .max(q_cur[j - 1] - self.gap_ext);
+
+                p_cur[j] = (d_prev[j] - self.gap_open).max(p_prev[j] - self.gap_ext);
+
+                q_cur[j] = (d_cur[j - 1] - self.gap_open).max(q_cur[j - 1] - self.gap_ext);
             }
-            
+
             d_prev.copy_from_slice(&d_cur);
             p_prev.copy_from_slice(&p_cur);
             q_prev.copy_from_slice(&q_cur);

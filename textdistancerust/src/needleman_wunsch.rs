@@ -1,5 +1,5 @@
-use crate::traits::SimilarityMetric;
 use crate::error::TextDistanceError;
+use crate::traits::SimilarityMetric;
 
 pub struct NeedlemanWunsch {
     pub gap_cost: f64,
@@ -25,8 +25,8 @@ impl<T: PartialEq> SimilarityMetric<T> for NeedlemanWunsch {
         let mut prev = vec![0.0; cols];
         let mut cur = vec![0.0; cols];
 
-        for j in 0..cols {
-            prev[j] = -(j as f64 * self.gap_cost);
+        for (j, cell) in prev.iter_mut().enumerate() {
+            *cell = -(j as f64 * self.gap_cost);
         }
 
         for i in 1..rows {

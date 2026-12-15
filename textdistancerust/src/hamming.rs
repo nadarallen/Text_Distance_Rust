@@ -15,13 +15,13 @@ impl<T: PartialEq> DistanceMetric<T> for Hamming {
         let max_len = s1.len().max(s2.len());
         let mut matches = 0;
         let min_len = s1.len().min(s2.len());
-        
+
         for i in 0..min_len {
             if s1[i] == s2[i] {
                 matches += 1;
             }
         }
-        
+
         Ok((max_len - matches) as f64)
     }
 

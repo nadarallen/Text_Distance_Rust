@@ -1,5 +1,5 @@
-use crate::traits::DistanceMetric;
 use crate::error::TextDistanceError;
+use crate::traits::DistanceMetric;
 
 #[derive(Default)]
 pub struct Levenshtein;
@@ -14,7 +14,7 @@ impl<T: PartialEq> DistanceMetric<T> for Levenshtein {
     fn distance(&self, s1: &[T], s2: &[T]) -> Result<f64, TextDistanceError> {
         let rows = s1.len() + 1;
         let cols = s2.len() + 1;
-        
+
         if s1.is_empty() {
             return Ok(s2.len() as f64);
         }
@@ -33,11 +33,11 @@ impl<T: PartialEq> DistanceMetric<T> for Levenshtein {
                 let insertion = cur[c - 1] + 1;
                 let cost = if s1[r - 1] == s2[c - 1] { 0 } else { 1 };
                 let edit = prev[c - 1] + cost;
-                
+
                 cur[c] = deletion.min(insertion).min(edit);
             }
         }
-        
+
         Ok(cur[cols - 1] as f64)
     }
 
