@@ -15,12 +15,12 @@
 - **Date**: August 1, 2026
 
 #### Detailed Technical Deliverables Created:
-1. **Package Manifest ([`Cargo.toml`](file:///c:/Projects/Post_Mortem/textdistancerust/Cargo.toml))**:
+1. **Package Manifest ([`Cargo.toml`](Cargo.toml))**:
    - Initialized standalone crate named `textdistancerust`.
    - Configured `lib` target (`textdistancerust`) and binary target (`textdistancerust-cli`).
    - Added `serde` (1.0 with derive) and `serde_json` (1.0) dependencies for persistent JSON streaming IPC.
 
-2. **Error Handling Subsystem ([`src/error.rs`](file:///c:/Projects/Post_Mortem/textdistancerust/src/error.rs))**:
+2. **Error Handling Subsystem ([`src/error.rs`](src/error.rs))**:
    - Implemented `TextDistanceError` enum containing variants:
      - `InvalidParameter(String)`: Out-of-bounds or illegal metric parameters.
      - `EmptyInputSequence`: Empty input handling where required.
@@ -28,7 +28,7 @@
      - `IncompatibleLength`: Mismatched sequence length errors (e.g. Hamming).
    - Implemented `std::fmt::Display` and `std::error::Error` for seamless integration.
 
-3. **Core Trait Definitions ([`src/traits.rs`](file:///c:/Projects/Post_Mortem/textdistancerust/src/traits.rs))**:
+3. **Core Trait Definitions ([`src/traits.rs`](src/traits.rs))**:
    - Implemented `DistanceMetric<T>` trait:
      - `distance(&self, s1: &[T], s2: &[T]) -> Result<f64, TextDistanceError>`
      - `maximum(&self, s1: &[T], s2: &[T]) -> f64`
@@ -42,25 +42,25 @@
      - Provided default `normalized_distance` (handles `maximum == 0.0` fallback to `0.0`).
      - Provided default `normalized_similarity` (handles `maximum == 0.0` fallback to `1.0`).
 
-4. **Sequence Tokenizer Utility ([`src/tokenizer.rs`](file:///c:/Projects/Post_Mortem/textdistancerust/src/tokenizer.rs))**:
+4. **Sequence Tokenizer Utility ([`src/tokenizer.rs`](src/tokenizer.rs))**:
    - `to_char_vec(s: &str) -> Vec<char>`: Converts UTF-8 string slices into Unicode scalar character vectors, preventing byte-indexing panics.
    - `to_word_vec(s: &str) -> Vec<&str>`: Splits text by whitespace.
    - `find_ngrams<T: Clone>(input: &[T], n: usize) -> Vec<Vec<T>>`: Sliding window slice generator for $q$-gram tokenization.
    - Added unit test suite in `tokenizer.rs` validating empty inputs, multi-byte Unicode emojis (`🔥🔑`), whitespace padding, and boundary window sizes.
 
-5. **Persistent IPC CLI Executable ([`src/main.rs`](file:///c:/Projects/Post_Mortem/textdistancerust/src/main.rs))**:
+5. **Persistent IPC CLI Executable ([`src/main.rs`](src/main.rs))**:
    - Built `textdistancerust-cli` long-lived executable.
    - Configured `stdin`/`stdout` JSON line-streaming protocol reading `FuzzRequest` (`{alg, s1, s2}`) and emitting `FuzzResponse` (`{similarity, distance, normalized_similarity, normalized_distance, subsequence, error}`).
    - Avoids process creation overhead during high-volume fuzzing campaigns.
 
-6. **Differential Fuzzing Driver ([`fuzz-harness/fuzz_driver.py`](file:///c:/Projects/Post_Mortem/fuzz-harness/fuzz_driver.py))**:
+6. **Differential Fuzzing Driver ([`fuzz-harness/fuzz_driver.py`](../fuzz-harness/fuzz_driver.py))**:
    - Python driver using `subprocess.Popen` over persistent stdin/stdout with explicit `encoding='utf-8'` configuration.
    - Pre-seeds verification runs with deterministic edge case pairs (`("", "")`, `("", "a")`, `("a", "")`, `("a", "a")`, `("a", "b")`, `("spam", "qwer")`).
    - Implements two-track comparison for sub-extractors: Track 1 verifies literal 1:1 string output (`r_subseq == py_subseq`), Track 2 verifies numeric metrics.
 
 ---
 
-### Step 1: `Identity` Similarity Metric ([`src/identity.rs`](file:///c:/Projects/Post_Mortem/textdistancerust/src/identity.rs))
+### Step 1: `Identity` Similarity Metric ([`src/identity.rs`](src/identity.rs))
 - **Status**: Completed & Verified (10,000 / 10,000 iterations passed, 0 mismatches)
 - **Date**: August 1, 2026
 
@@ -74,7 +74,7 @@
 
 ---
 
-### Step 2: `Length` Distance Metric ([`src/length.rs`](file:///c:/Projects/Post_Mortem/textdistancerust/src/length.rs))
+### Step 2: `Length` Distance Metric ([`src/length.rs`](src/length.rs))
 - **Status**: Completed & Verified (10,000 / 10,000 iterations passed, 0 mismatches)
 - **Date**: August 1, 2026
 
@@ -90,7 +90,7 @@
 
 ---
 
-### Step 3: `Prefix` Similarity Metric & Subsequence Extractor ([`src/prefix.rs`](file:///c:/Projects/Post_Mortem/textdistancerust/src/prefix.rs))
+### Step 3: `Prefix` Similarity Metric & Subsequence Extractor ([`src/prefix.rs`](src/prefix.rs))
 - **Status**: Completed & Verified (10,000 / 10,000 iterations passed, 0 mismatches)
 - **Date**: August 2, 2026
 
@@ -106,7 +106,7 @@
 
 ---
 
-### Step 4: `Postfix` Similarity Metric & Subsequence Extractor ([`src/postfix.rs`](file:///c:/Projects/Post_Mortem/textdistancerust/src/postfix.rs))
+### Step 4: `Postfix` Similarity Metric & Subsequence Extractor ([`src/postfix.rs`](src/postfix.rs))
 - **Status**: Completed & Verified (10,000 / 10,000 iterations passed, 0 mismatches)
 - **Date**: August 2, 2026
 
@@ -122,7 +122,7 @@
 
 ---
 
-### Step 5: `Matrix` Similarity Metric ([`src/matrix.rs`](file:///c:/Projects/Post_Mortem/textdistancerust/src/matrix.rs))
+### Step 5: `Matrix` Similarity Metric ([`src/matrix.rs`](src/matrix.rs))
 - **Status**: Completed & Verified (10,000 / 10,000 iterations passed, 0 mismatches)
 - **Date**: August 2, 2026
 
@@ -138,7 +138,7 @@
 
 ---
 
-### Step 6: `Jaccard` Similarity Metric ([`src/jaccard.rs`](file:///c:/Projects/Post_Mortem/textdistancerust/src/jaccard.rs))
+### Step 6: `Jaccard` Similarity Metric ([`src/jaccard.rs`](src/jaccard.rs))
 - **Status**: Completed & Verified (10,000 / 10,000 iterations passed, 0 mismatches)
 - **Date**: August 2, 2026
 
@@ -154,7 +154,7 @@
 
 ---
 
-### Step 7: `Overlap` Similarity Metric ([`src/overlap.rs`](file:///c:/Projects/Post_Mortem/textdistancerust/src/overlap.rs))
+### Step 7: `Overlap` Similarity Metric ([`src/overlap.rs`](src/overlap.rs))
 - **Status**: Completed & Verified (10,000 / 10,000 iterations passed, 0 mismatches)
 - **Date**: August 2, 2026
 
@@ -169,7 +169,7 @@
 
 ---
 
-### Step 8: `Cosine` Similarity Metric ([`src/cosine.rs`](file:///c:/Projects/Post_Mortem/textdistancerust/src/cosine.rs))
+### Step 8: `Cosine` Similarity Metric ([`src/cosine.rs`](src/cosine.rs))
 - **Status**: Completed & Verified (10,000 / 10,000 iterations passed, 0 mismatches)
 - **Date**: August 2, 2026
 
@@ -185,7 +185,7 @@
 
 ---
 
-### Step 9: `Tanimoto` Similarity Metric ([`src/tanimoto.rs`](file:///c:/Projects/Post_Mortem/textdistancerust/src/tanimoto.rs))
+### Step 9: `Tanimoto` Similarity Metric ([`src/tanimoto.rs`](src/tanimoto.rs))
 - **Status**: Completed & Verified (10,000 / 10,000 iterations passed, 0 mismatches)
 - **Date**: August 2, 2026
 
@@ -201,7 +201,7 @@
 
 ---
 
-### Step 10: `Sorensen` Similarity Metric ([`src/sorensen.rs`](file:///c:/Projects/Post_Mortem/textdistancerust/src/sorensen.rs))
+### Step 10: `Sorensen` Similarity Metric ([`src/sorensen.rs`](src/sorensen.rs))
 - **Status**: Completed & Verified (10,000 / 10,000 iterations passed, 0 mismatches)
 - **Date**: August 2, 2026
 
@@ -217,7 +217,7 @@
 
 ---
 
-### Step 11: `Tversky` Similarity Metric ([`src/tversky.rs`](file:///c:/Projects/Post_Mortem/textdistancerust/src/tversky.rs))
+### Step 11: `Tversky` Similarity Metric ([`src/tversky.rs`](src/tversky.rs))
 - **Status**: Completed & Verified (10,000 / 10,000 iterations passed, 0 mismatches)
 - **Date**: August 2, 2026
 
@@ -232,7 +232,7 @@
 
 ---
 
-### Step 12: `Bag` Distance Metric ([`src/bag.rs`](file:///c:/Projects/Post_Mortem/textdistancerust/src/bag.rs))
+### Step 12: `Bag` Distance Metric ([`src/bag.rs`](src/bag.rs))
 - **Status**: Completed & Verified (10,000 / 10,000 iterations passed, 0 mismatches)
 - **Date**: August 2, 2026
 
@@ -272,13 +272,13 @@
 
 ---
 
-### Step 13: `MRA` Phonetic Similarity Metric ([`src/mra.rs`](file:///c:/Projects/Post_Mortem/textdistancerust/src/mra.rs))
+### Step 13: `MRA` Phonetic Similarity Metric ([`src/mra.rs`](src/mra.rs))
 - **Status**: Completed & Verified (10,000 / 10,000 iterations passed, 0 mismatches)
 - **Date**: August 2, 2026
 
 #### Algorithm Research (Source-First Approach)
 
-Before writing any Rust, the full Python source in [`textdistance/algorithms/phonetic.py`](file:///c:/Projects/Post_Mortem/textdistance/textdistance/algorithms/phonetic.py) was read and the following behaviors were empirically verified:
+Before writing any Rust, the full Python source in [`textdistance/algorithms/phonetic.py`](https://github.com/life4/textdistance/blob/master/textdistance/textdistance/algorithms/phonetic.py) was read and the following behaviors were empirically verified:
 
 | Input pair | `__call__` | `.similarity()` | `.distance()` | `.maximum()` | `norm_sim` | `norm_dist` |
 |---|---|---|---|---|---|---|
@@ -299,7 +299,7 @@ Key encoder traces verified:
 
 #### Detailed Technical Deliverables:
 
-1. **`Mra` Struct ([`src/mra.rs`](file:///c:/Projects/Post_Mortem/textdistancerust/src/mra.rs))**:
+1. **`Mra` Struct ([`src/mra.rs`](src/mra.rs))**:
    - Implemented as a **standalone struct** (not implementing generic `SimilarityMetric<T>` trait) because MRA's `maximum()` is defined over MRA-encoded string lengths, not raw input lengths.
    - `pub fn calc_mra(word: &str) -> String`: Static phonetic encoder.
      - Uppercase → strip inner vowels (`AEIOU`) → deduplicate consecutive chars → truncate to first-3+last-3 if >6 chars.
@@ -321,7 +321,7 @@ Key encoder traces verified:
    - Added `"mra"` arm in `main.rs` using `req.s1`/`req.s2` directly (no qval/as_set).
    - Added `mra` module export in `lib.rs`.
 
-4. **Fuzz Harness ([`fuzz-harness/fuzz_driver.py`](file:///c:/Projects/Post_Mortem/fuzz-harness/fuzz_driver.py))**:
+4. **Fuzz Harness ([`fuzz-harness/fuzz_driver.py`](../fuzz-harness/fuzz_driver.py))**:
    - Added 5 named seed cases (empty inputs, threshold-exceeded, cat/cats, catherine/kathryn).
    - `verify_pair` instantiates `textdistance.MRA()` (no kwargs needed).
    - Hypothesis fuzz strategy: `st.text() × st.text()` — exercises all Unicode ranges.
@@ -332,17 +332,17 @@ Key encoder traces verified:
 
 6. **Fuzz Results**: **10,000 iterations / 0 mismatches / 8.51s** (covering arbitrary Unicode text inputs).
 
-7. **Documentation**: Decision 16 appended to [`decisions.md`](file:///c:/Projects/Post_Mortem/decisions.md#16-mra-match-rating-approach--phonetic-encoder--standalone-design).
+7. **Documentation**: Decision 16 appended to [`decisions.md`](../docs/decisions.md#16-mra-match-rating-approach--phonetic-encoder--standalone-design).
 
 ---
 
-### Step 14: `StrCmp95` Jaro-Winkler Metric Variant ([`src/strcmp95.rs`](file:///c:/Projects/Post_Mortem/textdistancerust/src/strcmp95.rs))
+### Step 14: `StrCmp95` Jaro-Winkler Metric Variant ([`src/strcmp95.rs`](src/strcmp95.rs))
 - **Status**: Completed & Verified (10,000 / 10,000 iterations passed, 0 mismatches)
 - **Date**: August 2, 2026
 
 #### Detailed Technical Deliverables:
 
-1. **`StrCmp95` Struct ([`src/strcmp95.rs`](file:///c:/Projects/Post_Mortem/textdistancerust/src/strcmp95.rs))**:
+1. **`StrCmp95` Struct ([`src/strcmp95.rs`](src/strcmp95.rs))**:
    - Implements strcmp95 Jaro-Winkler algorithm variant with `long_strings` configuration support.
    - 36-pair phonetic/OCR substitution matrix (`SP_MX`) giving `+3` weight boost for unmatched characters within range `0 < ord(char) < 91`.
    - Winkler prefix scaling (boost applied when base weight `> 0.7`, stopped if prefix character is digit).
@@ -358,13 +358,13 @@ Key encoder traces verified:
    - Passed 60/60 Rust unit tests (`cargo test`).
    - **Passed 10,000 differential fuzz iterations** in **8.46s** with **0 mismatches**.
 
-4. **Documentation**: Decision 17 logged in [`decisions.md`](file:///c:/Projects/Post_Mortem/decisions.md#17-strcmp95-jaro-winkler-strcmp95-variant--phoneticocr-matrix--whitespace-parity).
+4. **Documentation**: Decision 17 logged in [`decisions.md`](../docs/decisions.md#17-strcmp95-jaro-winkler-strcmp95-variant--phoneticocr-matrix--whitespace-parity).
 
 **Suite Total**: 60 unit tests, 14 algorithms verified, 140,000 total fuzz iterations, 0 mismatches.
 
 ---
 
-### Step 15: `Editex` Phonetic Distance Metric ([`src/editex.rs`](file:///c:/Projects/Post_Mortem/textdistancerust/src/editex.rs))
+### Step 15: `Editex` Phonetic Distance Metric ([`src/editex.rs`](src/editex.rs))
 - **Status**: Completed & Verified (10,000 / 10,000 iterations passed, 0 mismatches)
 - **Date**: August 2, 2026
 

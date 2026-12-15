@@ -1,5 +1,5 @@
-use crate::traits::SimilarityMetric;
 use crate::error::TextDistanceError;
+use crate::traits::SimilarityMetric;
 
 pub struct SmithWaterman {
     pub gap_cost: f64,
@@ -22,7 +22,7 @@ impl<T: PartialEq> SimilarityMetric<T> for SmithWaterman {
         if s1 == s2 {
             return Ok(self.maximum(s1, s2));
         }
-        
+
         let rows = s1.len() + 1;
         let cols = s2.len() + 1;
 

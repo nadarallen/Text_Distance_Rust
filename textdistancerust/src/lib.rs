@@ -1,3 +1,5 @@
+#![forbid(unsafe_code)]
+
 pub mod arith_ncd;
 pub mod bag;
 pub mod cosine;

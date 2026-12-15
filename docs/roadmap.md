@@ -1,7 +1,7 @@
 # 50-Hour Rust Porting & Differential Fuzzing Roadmap: `textdistancerust`
 
 ## Project Overview
-This document outlines the architecture, milestone breakdown, and continuous verification strategy for porting [`textdistance`](file:///c:/Projects/Post_Mortem/textdistance/textdistance/__init__.py) (Python) to standalone Rust (`textdistancerust`). 
+This document outlines the architecture, milestone breakdown, and continuous verification strategy for porting [`textdistance`](https://github.com/life4/textdistance/blob/master/textdistance/textdistance/__init__.py) (Python) to standalone Rust (`textdistancerust`). 
 
 The hackathon judging model allocates **70% of points to Functionality, Reliability, and Behavioral Equivalence**. This roadmap prioritizes **continuous differential fuzzing on every algorithm upon landing** over unverified API breadth.
 

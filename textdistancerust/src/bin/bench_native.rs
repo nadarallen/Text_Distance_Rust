@@ -1,3 +1,5 @@
+#![forbid(unsafe_code)]
+
 use std::time::Instant;
 use textdistancerust::*;
 
@@ -7,7 +9,10 @@ fn main() {
         ("subsequence", "subsequence"),
         ("distance", "difference"),
         ("algorithm", "altruism"),
-        ("lorem ipsum dolor sit amet", "lorem ipsum dolor sit amet con"),
+        (
+            "lorem ipsum dolor sit amet",
+            "lorem ipsum dolor sit amet con",
+        ),
         ("MARTHA", "MARHTA"),
         ("shackleford", "shackelford"),
     ];

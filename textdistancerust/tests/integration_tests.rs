@@ -25,20 +25,60 @@ mod integration {
         let cv = |s: &str| to_char_vec(s);
 
         // identical
-        assert_close("identity/identical/sim",   1.0, m.similarity(&cv("hello"), &cv("hello")).unwrap());
-        assert_close("identity/identical/dist",  0.0, m.distance(&cv("hello"), &cv("hello")).unwrap());
-        assert_close("identity/identical/nsim",  1.0, m.normalized_similarity(&cv("hello"), &cv("hello")).unwrap());
-        assert_close("identity/identical/ndist", 0.0, m.normalized_distance(&cv("hello"), &cv("hello")).unwrap());
+        assert_close(
+            "identity/identical/sim",
+            1.0,
+            m.similarity(&cv("hello"), &cv("hello")).unwrap(),
+        );
+        assert_close(
+            "identity/identical/dist",
+            0.0,
+            m.distance(&cv("hello"), &cv("hello")).unwrap(),
+        );
+        assert_close(
+            "identity/identical/nsim",
+            1.0,
+            m.normalized_similarity(&cv("hello"), &cv("hello")).unwrap(),
+        );
+        assert_close(
+            "identity/identical/ndist",
+            0.0,
+            m.normalized_distance(&cv("hello"), &cv("hello")).unwrap(),
+        );
 
         // different
-        assert_close("identity/diff/sim",   0.0, m.similarity(&cv("abc"), &cv("xyz")).unwrap());
-        assert_close("identity/diff/dist",  1.0, m.distance(&cv("abc"), &cv("xyz")).unwrap());
-        assert_close("identity/diff/nsim",  0.0, m.normalized_similarity(&cv("abc"), &cv("xyz")).unwrap());
-        assert_close("identity/diff/ndist", 1.0, m.normalized_distance(&cv("abc"), &cv("xyz")).unwrap());
+        assert_close(
+            "identity/diff/sim",
+            0.0,
+            m.similarity(&cv("abc"), &cv("xyz")).unwrap(),
+        );
+        assert_close(
+            "identity/diff/dist",
+            1.0,
+            m.distance(&cv("abc"), &cv("xyz")).unwrap(),
+        );
+        assert_close(
+            "identity/diff/nsim",
+            0.0,
+            m.normalized_similarity(&cv("abc"), &cv("xyz")).unwrap(),
+        );
+        assert_close(
+            "identity/diff/ndist",
+            1.0,
+            m.normalized_distance(&cv("abc"), &cv("xyz")).unwrap(),
+        );
 
         // empty vs empty
-        assert_close("identity/empty/sim",   1.0, m.similarity(&cv(""), &cv("")).unwrap());
-        assert_close("identity/empty/nsim",  1.0, m.normalized_similarity(&cv(""), &cv("")).unwrap());
+        assert_close(
+            "identity/empty/sim",
+            1.0,
+            m.similarity(&cv(""), &cv("")).unwrap(),
+        );
+        assert_close(
+            "identity/empty/nsim",
+            1.0,
+            m.normalized_similarity(&cv(""), &cv("")).unwrap(),
+        );
     }
 
     // ─────────────────────────────────────────────────────────────────────────
@@ -50,24 +90,46 @@ mod integration {
         let cv = |s: &str| to_char_vec(s);
 
         // "karolin" vs "kathrin" — 3 mismatches
-        assert_close("hamming/karolin_kathrin/dist", 3.0,
-            m.distance(&cv("karolin"), &cv("kathrin")).unwrap());
-        assert_close("hamming/karolin_kathrin/sim", 4.0,
-            m.similarity(&cv("karolin"), &cv("kathrin")).unwrap());
-        assert_close("hamming/karolin_kathrin/nsim", 4.0 / 7.0,
-            m.normalized_similarity(&cv("karolin"), &cv("kathrin")).unwrap());
+        assert_close(
+            "hamming/karolin_kathrin/dist",
+            3.0,
+            m.distance(&cv("karolin"), &cv("kathrin")).unwrap(),
+        );
+        assert_close(
+            "hamming/karolin_kathrin/sim",
+            4.0,
+            m.similarity(&cv("karolin"), &cv("kathrin")).unwrap(),
+        );
+        assert_close(
+            "hamming/karolin_kathrin/nsim",
+            4.0 / 7.0,
+            m.normalized_similarity(&cv("karolin"), &cv("kathrin"))
+                .unwrap(),
+        );
 
         // identical
-        assert_close("hamming/identical/dist", 0.0,
-            m.distance(&cv("abcde"), &cv("abcde")).unwrap());
-        assert_close("hamming/identical/nsim", 1.0,
-            m.normalized_similarity(&cv("abcde"), &cv("abcde")).unwrap());
+        assert_close(
+            "hamming/identical/dist",
+            0.0,
+            m.distance(&cv("abcde"), &cv("abcde")).unwrap(),
+        );
+        assert_close(
+            "hamming/identical/nsim",
+            1.0,
+            m.normalized_similarity(&cv("abcde"), &cv("abcde")).unwrap(),
+        );
 
         // empty vs empty
-        assert_close("hamming/empty/dist", 0.0,
-            m.distance(&cv(""), &cv("")).unwrap());
-        assert_close("hamming/empty/nsim", 1.0,
-            m.normalized_similarity(&cv(""), &cv("")).unwrap());
+        assert_close(
+            "hamming/empty/dist",
+            0.0,
+            m.distance(&cv(""), &cv("")).unwrap(),
+        );
+        assert_close(
+            "hamming/empty/nsim",
+            1.0,
+            m.normalized_similarity(&cv(""), &cv("")).unwrap(),
+        );
     }
 
     // ─────────────────────────────────────────────────────────────────────────
@@ -79,22 +141,37 @@ mod integration {
         let cv = |s: &str| to_char_vec(s);
 
         // "kitten" -> "sitting" = 3 ops
-        assert_close("lev/kitten_sitting/dist", 3.0,
-            m.distance(&cv("kitten"), &cv("sitting")).unwrap());
+        assert_close(
+            "lev/kitten_sitting/dist",
+            3.0,
+            m.distance(&cv("kitten"), &cv("sitting")).unwrap(),
+        );
 
         // identical
-        assert_close("lev/identical/dist", 0.0,
-            m.distance(&cv("rust"), &cv("rust")).unwrap());
-        assert_close("lev/identical/nsim", 1.0,
-            m.normalized_similarity(&cv("rust"), &cv("rust")).unwrap());
+        assert_close(
+            "lev/identical/dist",
+            0.0,
+            m.distance(&cv("rust"), &cv("rust")).unwrap(),
+        );
+        assert_close(
+            "lev/identical/nsim",
+            1.0,
+            m.normalized_similarity(&cv("rust"), &cv("rust")).unwrap(),
+        );
 
         // empty vs non-empty
-        assert_close("lev/empty_hello/dist", 5.0,
-            m.distance(&cv(""), &cv("hello")).unwrap());
+        assert_close(
+            "lev/empty_hello/dist",
+            5.0,
+            m.distance(&cv(""), &cv("hello")).unwrap(),
+        );
 
         // completely different (same length)
-        assert_close("lev/abc_xyz/dist", 3.0,
-            m.distance(&cv("abc"), &cv("xyz")).unwrap());
+        assert_close(
+            "lev/abc_xyz/dist",
+            3.0,
+            m.distance(&cv("abc"), &cv("xyz")).unwrap(),
+        );
     }
 
     // ─────────────────────────────────────────────────────────────────────────
@@ -106,14 +183,23 @@ mod integration {
         let cv = |s: &str| to_char_vec(s);
 
         // transposition counts as 1
-        assert_close("dl/ca_ac/dist", 1.0,
-            DistanceMetric::distance(&m, &cv("ca"), &cv("ac")).unwrap());
+        assert_close(
+            "dl/ca_ac/dist",
+            1.0,
+            DistanceMetric::distance(&m, &cv("ca"), &cv("ac")).unwrap(),
+        );
 
-        assert_close("dl/identical/dist", 0.0,
-            DistanceMetric::distance(&m, &cv("algorithm"), &cv("algorithm")).unwrap());
+        assert_close(
+            "dl/identical/dist",
+            0.0,
+            DistanceMetric::distance(&m, &cv("algorithm"), &cv("algorithm")).unwrap(),
+        );
 
-        assert_close("dl/empty_empty/dist", 0.0,
-            DistanceMetric::distance(&m, &cv(""), &cv("")).unwrap());
+        assert_close(
+            "dl/empty_empty/dist",
+            0.0,
+            DistanceMetric::distance(&m, &cv(""), &cv("")).unwrap(),
+        );
     }
 
     // ─────────────────────────────────────────────────────────────────────────
@@ -129,8 +215,11 @@ mod integration {
         assert_close("jaro/MARTHA_MARHTA/sim", 0.9444444444444445, sim);
 
         // identical
-        assert_close("jaro/identical/sim", 1.0,
-            m.similarity(&cv("hello"), &cv("hello")).unwrap());
+        assert_close(
+            "jaro/identical/sim",
+            1.0,
+            m.similarity(&cv("hello"), &cv("hello")).unwrap(),
+        );
 
         // empty vs empty
         let s = m.similarity(&cv(""), &cv("")).unwrap();
@@ -154,8 +243,11 @@ mod integration {
         assert_close("jw/MARTHA_MARHTA/sim", 0.9611111111111111, sim);
 
         // identical
-        assert_close("jw/identical/sim", 1.0,
-            m.similarity(&cv("test"), &cv("test")).unwrap());
+        assert_close(
+            "jw/identical/sim",
+            1.0,
+            m.similarity(&cv("test"), &cv("test")).unwrap(),
+        );
     }
 
     // ─────────────────────────────────────────────────────────────────────────
@@ -167,14 +259,23 @@ mod integration {
         let cv = |s: &str| to_char_vec(s);
 
         // "ABCBDAB" vs "BDCAB" — LCS=4 ("BCAB" or "BDAB")
-        assert_close("lcsseq/abcbdab_bdcab/sim", 4.0,
-            m.similarity(&cv("ABCBDAB"), &cv("BDCAB")).unwrap());
+        assert_close(
+            "lcsseq/abcbdab_bdcab/sim",
+            4.0,
+            m.similarity(&cv("ABCBDAB"), &cv("BDCAB")).unwrap(),
+        );
 
-        assert_close("lcsseq/identical/nsim", 1.0,
-            m.normalized_similarity(&cv("hello"), &cv("hello")).unwrap());
+        assert_close(
+            "lcsseq/identical/nsim",
+            1.0,
+            m.normalized_similarity(&cv("hello"), &cv("hello")).unwrap(),
+        );
 
-        assert_close("lcsseq/empty/sim", 0.0,
-            m.similarity(&cv(""), &cv("abc")).unwrap());
+        assert_close(
+            "lcsseq/empty/sim",
+            0.0,
+            m.similarity(&cv(""), &cv("abc")).unwrap(),
+        );
     }
 
     // ─────────────────────────────────────────────────────────────────────────
@@ -186,14 +287,23 @@ mod integration {
         let cv = |s: &str| to_char_vec(s);
 
         // "ABABC" vs "BABCAB" — longest common substring = "BABC" (len 4)
-        assert_close("lcsstr/ababc_babcab/sim", 4.0,
-            m.similarity(&cv("ABABC"), &cv("BABCAB")).unwrap());
+        assert_close(
+            "lcsstr/ababc_babcab/sim",
+            4.0,
+            m.similarity(&cv("ABABC"), &cv("BABCAB")).unwrap(),
+        );
 
-        assert_close("lcsstr/identical/nsim", 1.0,
-            m.normalized_similarity(&cv("rust"), &cv("rust")).unwrap());
+        assert_close(
+            "lcsstr/identical/nsim",
+            1.0,
+            m.normalized_similarity(&cv("rust"), &cv("rust")).unwrap(),
+        );
 
-        assert_close("lcsstr/disjoint/sim", 0.0,
-            m.similarity(&cv("abc"), &cv("xyz")).unwrap());
+        assert_close(
+            "lcsstr/disjoint/sim",
+            0.0,
+            m.similarity(&cv("abc"), &cv("xyz")).unwrap(),
+        );
     }
 
     // ─────────────────────────────────────────────────────────────────────────
@@ -205,11 +315,20 @@ mod integration {
         let cv = |s: &str| to_char_vec(s);
 
         // "MARTHA" vs "MARHTA"
-        let sim = m.normalized_similarity(&cv("MARTHA"), &cv("MARHTA")).unwrap();
-        assert!(sim > 0.8, "ratcliff/MARTHA_MARHTA: expected > 0.8, got {sim}");
+        let sim = m
+            .normalized_similarity(&cv("MARTHA"), &cv("MARHTA"))
+            .unwrap();
+        assert!(
+            sim > 0.8,
+            "ratcliff/MARTHA_MARHTA: expected > 0.8, got {sim}"
+        );
 
-        assert_close("ratcliff/identical/nsim", 1.0,
-            m.normalized_similarity(&cv("algorithm"), &cv("algorithm")).unwrap());
+        assert_close(
+            "ratcliff/identical/nsim",
+            1.0,
+            m.normalized_similarity(&cv("algorithm"), &cv("algorithm"))
+                .unwrap(),
+        );
 
         let s = m.normalized_similarity(&cv(""), &cv("")).unwrap();
         assert_close("ratcliff/empty/nsim", 1.0, s);
@@ -223,15 +342,26 @@ mod integration {
         let m = Jaccard::new();
         let cv = |s: &str| to_char_vec(s);
 
-        assert_close("jaccard/identical/nsim", 1.0,
-            m.normalized_similarity(&cv("hello"), &cv("hello")).unwrap());
+        assert_close(
+            "jaccard/identical/nsim",
+            1.0,
+            m.normalized_similarity(&cv("hello"), &cv("hello")).unwrap(),
+        );
 
-        assert_close("jaccard/disjoint/nsim", 0.0,
-            m.normalized_similarity(&cv("abc"), &cv("xyz")).unwrap());
+        assert_close(
+            "jaccard/disjoint/nsim",
+            0.0,
+            m.normalized_similarity(&cv("abc"), &cv("xyz")).unwrap(),
+        );
 
         // "cat" vs "hat" — char bigrams: ca,at vs ha,at — intersection={at}=1, union={ca,at,ha}=3
-        let s = m.similarity(&to_char_vec("cat"), &to_char_vec("hat")).unwrap();
-        assert!(s >= 0.0 && s <= 1.0, "jaccard/cat_hat should be in [0,1], got {s}");
+        let s = m
+            .similarity(&to_char_vec("cat"), &to_char_vec("hat"))
+            .unwrap();
+        assert!(
+            (0.0..=1.0).contains(&s),
+            "jaccard/cat_hat should be in [0,1], got {s}"
+        );
     }
 
     // ─────────────────────────────────────────────────────────────────────────
@@ -242,11 +372,17 @@ mod integration {
         let m = Cosine::new();
         let cv = |s: &str| to_char_vec(s);
 
-        assert_close("cosine/identical/nsim", 1.0,
-            m.normalized_similarity(&cv("rust"), &cv("rust")).unwrap());
+        assert_close(
+            "cosine/identical/nsim",
+            1.0,
+            m.normalized_similarity(&cv("rust"), &cv("rust")).unwrap(),
+        );
 
-        assert_close("cosine/disjoint/nsim", 0.0,
-            m.normalized_similarity(&cv("abc"), &cv("xyz")).unwrap());
+        assert_close(
+            "cosine/disjoint/nsim",
+            0.0,
+            m.normalized_similarity(&cv("abc"), &cv("xyz")).unwrap(),
+        );
     }
 
     // ─────────────────────────────────────────────────────────────────────────
@@ -257,11 +393,17 @@ mod integration {
         let m = Sorensen::new();
         let cv = |s: &str| to_char_vec(s);
 
-        assert_close("sorensen/identical/nsim", 1.0,
-            m.normalized_similarity(&cv("hello"), &cv("hello")).unwrap());
+        assert_close(
+            "sorensen/identical/nsim",
+            1.0,
+            m.normalized_similarity(&cv("hello"), &cv("hello")).unwrap(),
+        );
 
-        assert_close("sorensen/disjoint/nsim", 0.0,
-            m.normalized_similarity(&cv("abc"), &cv("xyz")).unwrap());
+        assert_close(
+            "sorensen/disjoint/nsim",
+            0.0,
+            m.normalized_similarity(&cv("abc"), &cv("xyz")).unwrap(),
+        );
     }
 
     // ─────────────────────────────────────────────────────────────────────────
@@ -272,8 +414,11 @@ mod integration {
         let m = Overlap::new();
         let cv = |s: &str| to_char_vec(s);
 
-        assert_close("overlap/identical/nsim", 1.0,
-            m.normalized_similarity(&cv("test"), &cv("test")).unwrap());
+        assert_close(
+            "overlap/identical/nsim",
+            1.0,
+            m.normalized_similarity(&cv("test"), &cv("test")).unwrap(),
+        );
 
         let s = m.normalized_similarity(&cv("abc"), &cv("xyz")).unwrap();
         assert!(s >= 0.0, "overlap/disjoint should be >= 0");
@@ -293,8 +438,10 @@ mod integration {
 
         // disjoint → -∞
         let s_disj = m.similarity(&cv("abc"), &cv("xyz")).unwrap();
-        assert!(s_disj.is_infinite() && s_disj < 0.0,
-            "tanimoto/disjoint should be -∞, got {s_disj}");
+        assert!(
+            s_disj.is_infinite() && s_disj < 0.0,
+            "tanimoto/disjoint should be -∞, got {s_disj}"
+        );
     }
 
     // ─────────────────────────────────────────────────────────────────────────
@@ -352,10 +499,16 @@ mod integration {
         let m = Mlipns::new();
         let cv = |s: &str| to_char_vec(s);
 
-        assert_close("mlipns/identical/dist", 0.0,
-            m.distance(&cv("hello"), &cv("hello")).unwrap());
-        assert_close("mlipns/identical/nsim", 1.0,
-            m.normalized_similarity(&cv("hello"), &cv("hello")).unwrap());
+        assert_close(
+            "mlipns/identical/dist",
+            0.0,
+            m.distance(&cv("hello"), &cv("hello")).unwrap(),
+        );
+        assert_close(
+            "mlipns/identical/nsim",
+            1.0,
+            m.normalized_similarity(&cv("hello"), &cv("hello")).unwrap(),
+        );
     }
 
     // ─────────────────────────────────────────────────────────────────────────
@@ -388,11 +541,23 @@ mod integration {
         // empty vs empty → similarity = 1.0
         assert_close("strcmp95/empty/sim", 1.0, m.similarity("", "").unwrap());
         assert_close("strcmp95/empty/dist", 0.0, m.distance("", "").unwrap());
-        assert_close("strcmp95/empty/nsim", 1.0, m.normalized_similarity("", "").unwrap());
-        assert_close("strcmp95/empty/ndist", 0.0, m.normalized_distance("", "").unwrap());
+        assert_close(
+            "strcmp95/empty/nsim",
+            1.0,
+            m.normalized_similarity("", "").unwrap(),
+        );
+        assert_close(
+            "strcmp95/empty/ndist",
+            0.0,
+            m.normalized_distance("", "").unwrap(),
+        );
 
         // identical
-        assert_close("strcmp95/identical/sim", 1.0, m.similarity("hello", "hello").unwrap());
+        assert_close(
+            "strcmp95/identical/sim",
+            1.0,
+            m.similarity("hello", "hello").unwrap(),
+        );
 
         // known pair "MARTHA" vs "MARHTA"
         let sim = m.similarity("MARTHA", "MARHTA").unwrap();
@@ -406,8 +571,16 @@ mod integration {
     fn test_editex_integration() {
         let m = Editex::new();
 
-        assert_close("editex/identical/dist", 0.0, m.distance("hello", "hello") as f64);
-        assert_close("editex/identical/nsim", 1.0, m.normalized_similarity("hello", "hello"));
+        assert_close(
+            "editex/identical/dist",
+            0.0,
+            m.distance("hello", "hello") as f64,
+        );
+        assert_close(
+            "editex/identical/nsim",
+            1.0,
+            m.normalized_similarity("hello", "hello"),
+        );
 
         // empty vs empty
         assert_close("editex/empty/dist", 0.0, m.distance("", "") as f64);
@@ -428,7 +601,10 @@ mod integration {
 
         // Non-empty pair produces valid similarity in [0, 1]
         let sim = m.similarity(&cv("hello"), &cv("hello")).unwrap();
-        assert!(sim >= 0.0 && sim <= 1.0, "rle_ncd/hello_hello/sim expected in [0,1], got {sim}");
+        assert!(
+            (0.0..=1.0).contains(&sim),
+            "rle_ncd/hello_hello/sim expected in [0,1], got {sim}"
+        );
     }
 
     // ─────────────────────────────────────────────────────────────────────────
@@ -440,12 +616,18 @@ mod integration {
         let cv = |s: &str| to_char_vec(s);
 
         // Empty vs empty -> 1.0
-        assert_close("sqrt_ncd/empty/nsim", 1.0,
-            m.normalized_similarity(&cv(""), &cv("")).unwrap());
+        assert_close(
+            "sqrt_ncd/empty/nsim",
+            1.0,
+            m.normalized_similarity(&cv(""), &cv("")).unwrap(),
+        );
 
         // Identical non-empty string produces valid score
         let sim = m.similarity(&cv("hello"), &cv("hello")).unwrap();
-        assert!(!sim.is_nan(), "sqrt_ncd/hello_hello/sim should not be NaN, got {sim}");
+        assert!(
+            !sim.is_nan(),
+            "sqrt_ncd/hello_hello/sim should not be NaN, got {sim}"
+        );
     }
 
     // ─────────────────────────────────────────────────────────────────────────
@@ -457,12 +639,18 @@ mod integration {
         let cv = |s: &str| to_char_vec(s);
 
         // Empty vs empty -> 1.0
-        assert_close("arith_ncd/empty/nsim", 1.0,
-            m.normalized_similarity(&cv(""), &cv("")).unwrap());
+        assert_close(
+            "arith_ncd/empty/nsim",
+            1.0,
+            m.normalized_similarity(&cv(""), &cv("")).unwrap(),
+        );
 
         // Non-empty string produces valid score
         let sim = m.similarity(&cv("hello"), &cv("hello")).unwrap();
-        assert!(!sim.is_nan(), "arith_ncd/hello_hello/sim should not be NaN, got {sim}");
+        assert!(
+            !sim.is_nan(),
+            "arith_ncd/hello_hello/sim should not be NaN, got {sim}"
+        );
     }
 
     // ─────────────────────────────────────────────────────────────────────────
@@ -473,14 +661,23 @@ mod integration {
         let m = Bag::new();
         let cv = |s: &str| to_char_vec(s);
 
-        assert_close("bag/identical/dist", 0.0,
-            m.distance(&cv("hello"), &cv("hello")).unwrap());
-        assert_close("bag/identical/nsim", 1.0,
-            m.normalized_similarity(&cv("hello"), &cv("hello")).unwrap());
+        assert_close(
+            "bag/identical/dist",
+            0.0,
+            m.distance(&cv("hello"), &cv("hello")).unwrap(),
+        );
+        assert_close(
+            "bag/identical/nsim",
+            1.0,
+            m.normalized_similarity(&cv("hello"), &cv("hello")).unwrap(),
+        );
 
         // anagram should have dist=0
-        assert_close("bag/anagram/dist", 0.0,
-            m.distance(&cv("listen"), &cv("silent")).unwrap());
+        assert_close(
+            "bag/anagram/dist",
+            0.0,
+            m.distance(&cv("listen"), &cv("silent")).unwrap(),
+        );
     }
 
     // ─────────────────────────────────────────────────────────────────────────
@@ -491,11 +688,17 @@ mod integration {
         let m = Tversky::new();
         let cv = |s: &str| to_char_vec(s);
 
-        assert_close("tversky/identical/nsim", 1.0,
-            m.normalized_similarity(&cv("hello"), &cv("hello")).unwrap());
+        assert_close(
+            "tversky/identical/nsim",
+            1.0,
+            m.normalized_similarity(&cv("hello"), &cv("hello")).unwrap(),
+        );
 
-        assert_close("tversky/disjoint/nsim", 0.0,
-            m.normalized_similarity(&cv("abc"), &cv("xyz")).unwrap());
+        assert_close(
+            "tversky/disjoint/nsim",
+            0.0,
+            m.normalized_similarity(&cv("abc"), &cv("xyz")).unwrap(),
+        );
     }
 
     // ─────────────────────────────────────────────────────────────────────────
@@ -506,11 +709,17 @@ mod integration {
         let m = Matrix::<char>::new();
         let cv = |s: &str| to_char_vec(s);
 
-        assert_close("matrix/identical/nsim", 1.0,
-            m.normalized_similarity(&cv("abc"), &cv("abc")).unwrap());
+        assert_close(
+            "matrix/identical/nsim",
+            1.0,
+            m.normalized_similarity(&cv("abc"), &cv("abc")).unwrap(),
+        );
 
-        assert_close("matrix/empty/nsim", 1.0,
-            m.normalized_similarity(&cv(""), &cv("")).unwrap());
+        assert_close(
+            "matrix/empty/nsim",
+            1.0,
+            m.normalized_similarity(&cv(""), &cv("")).unwrap(),
+        );
     }
 
     // ─────────────────────────────────────────────────────────────────────────
@@ -518,22 +727,44 @@ mod integration {
     // ─────────────────────────────────────────────────────────────────────────
     #[test]
     fn test_prefix_postfix_integration() {
-        let prefix  = Prefix::new();
+        let prefix = Prefix::new();
         let postfix = Postfix::new();
         let cv = |s: &str| to_char_vec(s);
 
-        assert_close("prefix/identical/nsim", 1.0,
-            prefix.normalized_similarity(&cv("hello"), &cv("hello")).unwrap());
-        assert_close("prefix/no_match/nsim", 0.0,
-            prefix.normalized_similarity(&cv("abc"), &cv("xyz")).unwrap());
+        assert_close(
+            "prefix/identical/nsim",
+            1.0,
+            prefix
+                .normalized_similarity(&cv("hello"), &cv("hello"))
+                .unwrap(),
+        );
+        assert_close(
+            "prefix/no_match/nsim",
+            0.0,
+            prefix
+                .normalized_similarity(&cv("abc"), &cv("xyz"))
+                .unwrap(),
+        );
 
-        assert_close("postfix/identical/nsim", 1.0,
-            postfix.normalized_similarity(&cv("world"), &cv("world")).unwrap());
-        assert_close("postfix/no_match/nsim", 0.0,
-            postfix.normalized_similarity(&cv("abc"), &cv("xyz")).unwrap());
+        assert_close(
+            "postfix/identical/nsim",
+            1.0,
+            postfix
+                .normalized_similarity(&cv("world"), &cv("world"))
+                .unwrap(),
+        );
+        assert_close(
+            "postfix/no_match/nsim",
+            0.0,
+            postfix
+                .normalized_similarity(&cv("abc"), &cv("xyz"))
+                .unwrap(),
+        );
 
         // "rust" vs "trust" → common postfix "rust" = 4 chars, max = 5
-        let s = postfix.normalized_similarity(&cv("rust"), &cv("trust")).unwrap();
+        let s = postfix
+            .normalized_similarity(&cv("rust"), &cv("trust"))
+            .unwrap();
         assert_close("postfix/rust_trust/nsim", 4.0 / 5.0, s);
     }
 
@@ -545,12 +776,21 @@ mod integration {
         let m = Length::new();
         let cv = |s: &str| to_char_vec(s);
 
-        assert_close("length/same_len/dist", 0.0,
-            m.distance(&cv("abc"), &cv("xyz")).unwrap());
-        assert_close("length/same_len/nsim", 1.0,
-            m.normalized_similarity(&cv("abc"), &cv("xyz")).unwrap());
+        assert_close(
+            "length/same_len/dist",
+            0.0,
+            m.distance(&cv("abc"), &cv("xyz")).unwrap(),
+        );
+        assert_close(
+            "length/same_len/nsim",
+            1.0,
+            m.normalized_similarity(&cv("abc"), &cv("xyz")).unwrap(),
+        );
 
-        assert_close("length/diff_len/dist", 3.0,
-            m.distance(&cv("abc"), &cv("abcdef")).unwrap());
+        assert_close(
+            "length/diff_len/dist",
+            3.0,
+            m.distance(&cv("abc"), &cv("abcdef")).unwrap(),
+        );
     }
 }
