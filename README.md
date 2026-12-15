@@ -1,6 +1,6 @@
 # `textdistancerust`: High-Performance Rust Port of Python `textdistance`
 
-[![Build Status](https://img.shields.io/badge/build-passing-brightgreen.svg)]()
+[![CI](https://github.com/nadarallen/Text_Distance_Rust/actions/workflows/ci.yml/badge.svg)](https://github.com/nadarallen/Text_Distance_Rust/actions/workflows/ci.yml)
 [![Unsafe Code](https://img.shields.io/badge/unsafe-forbid-blue.svg)]()
 [![Fuzz Verification](https://img.shields.io/badge/fuzzing-10000%2B%20iters%2Falg-success.svg)]()
 [![Docker Ready](https://img.shields.io/badge/docker-ready-blue.svg)]()
@@ -29,14 +29,14 @@ It delivers **100% behavioral equivalence** (down to $\le 10^{-9}$ floating-poin
 ## Key Features & Architecture
 
 1. **Zero Python Runtime Dependency**:
-   - Compiles to a clean Rust library ([`libtextdistancerust.rlib`](file:///d:/my%20study/Project/Text_Distance_Rust/textdistancerust/src/lib.rs)) and standalone binaries ([`tdcli`](file:///d:/my%20study/Project/Text_Distance_Rust/textdistancerust/src/bin/tdcli.rs) & [`textdistancerust-cli`](file:///d:/my%20study/Project/Text_Distance_Rust/textdistancerust/src/main.rs)).
+   - Compiles to a clean Rust library ([`libtextdistancerust.rlib`](textdistancerust/src/lib.rs)) and standalone binaries ([`tdcli`](textdistancerust/src/bin/tdcli.rs) & [`textdistancerust-cli`](textdistancerust/src/main.rs)).
 2. **Strict Zero `unsafe` Policy**:
    - The crate enforces `#![forbid(unsafe_code)]` at compile time.
 3. **Generic Sequence Support (`&[T]`)**:
    - Operates over generic slice sequences (`&[T]`) rather than plain byte strings, avoiding UTF-8 boundary panics on multi-byte Unicode characters (CJK, Emojis) and supporting token vectors (`Vec<&str>`).
 4. **Dual Trait Abstraction**:
-   - [`DistanceMetric<T>`](file:///d:/my%20study/Project/Text_Distance_Rust/textdistancerust/src/traits.rs#L3-L22): Core interface for edit/distance metrics (`distance()`, `maximum()`, derived `similarity()`, `normalized_distance()`, `normalized_similarity()`).
-   - [`SimilarityMetric<T>`](file:///d:/my%20study/Project/Text_Distance_Rust/textdistancerust/src/traits.rs#L24-L47): Core interface for token/sequence metrics (`similarity()`, `maximum()`, derived `distance()`, `normalized_similarity()`, `normalized_distance()`).
+   - [`DistanceMetric<T>`](textdistancerust/src/traits.rs#L3-L22): Core interface for edit/distance metrics (`distance()`, `maximum()`, derived `similarity()`, `normalized_distance()`, `normalized_similarity()`).
+   - [`SimilarityMetric<T>`](textdistancerust/src/traits.rs#L24-L47): Core interface for token/sequence metrics (`similarity()`, `maximum()`, derived `distance()`, `normalized_similarity()`, `normalized_distance()`).
 5. **Edge-Case Parity**:
    - Implements exact Python edge behavior for zero-maximum, empty-input, and zero-count edge cases without panicking.
 
@@ -66,36 +66,36 @@ Usage: cargo run --bin tdcli <COMMAND> [ARGS...]
 
 | Category | Algorithm | Rust Module | Description | Trait | Fuzz Status |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Simple** | `Identity` | [`identity.rs`](file:///d:/my%20study/Project/Text_Distance_Rust/textdistancerust/src/identity.rs) | Exact sequence identity | `SimilarityMetric` | PASSED (10k) |
-| | `Length` | [`length.rs`](file:///d:/my%20study/Project/Text_Distance_Rust/textdistancerust/src/length.rs) | Length difference metric | `DistanceMetric` | PASSED (10k) |
-| | `Prefix` | [`prefix.rs`](file:///d:/my%20study/Project/Text_Distance_Rust/textdistancerust/src/prefix.rs) | Common prefix fraction | `SimilarityMetric` | PASSED (10k) |
-| | `Postfix` | [`postfix.rs`](file:///d:/my%20study/Project/Text_Distance_Rust/textdistancerust/src/postfix.rs) | Common postfix fraction | `SimilarityMetric` | PASSED (10k) |
-| **Matrix** | `Matrix` | [`matrix.rs`](file:///d:/my%20study/Project/Text_Distance_Rust/textdistancerust/src/matrix.rs) | Custom score matrix matching | `SimilarityMetric` | PASSED (10k) |
-| **Edit** | `Hamming` | [`hamming.rs`](file:///d:/my%20study/Project/Text_Distance_Rust/textdistancerust/src/hamming.rs) | Positional mismatch count | `DistanceMetric` | PASSED (10k) |
-| | `Levenshtein` | [`levenshtein.rs`](file:///d:/my%20study/Project/Text_Distance_Rust/textdistancerust/src/levenshtein.rs) | Minimum edit distance (ins/del/sub) | `DistanceMetric` | PASSED (10k) |
-| | `DamerauLevenshtein` | [`damerau_levenshtein.rs`](file:///d:/my%20study/Project/Text_Distance_Rust/textdistancerust/src/damerau_levenshtein.rs) | OSA edit distance with transpositions | Both traits | PASSED (10k) |
-| | `Jaro` | [`jaro.rs`](file:///d:/my%20study/Project/Text_Distance_Rust/textdistancerust/src/jaro.rs) | Jaro character-window metric | `SimilarityMetric` | PASSED (10k) |
-| | `JaroWinkler` | [`jaro_winkler.rs`](file:///d:/my%20study/Project/Text_Distance_Rust/textdistancerust/src/jaro_winkler.rs) | Jaro with prefix scaling | `SimilarityMetric` | PASSED (10k) |
-| | `StrCmp95` | [`strcmp95.rs`](file:///d:/my%20study/Project/Text_Distance_Rust/textdistancerust/src/strcmp95.rs) | Jaro-Winkler strcmp95 phonetic variant | `SimilarityMetric` | PASSED (10k) |
-| | `Mlipns` | [`mlipns.rs`](file:///d:/my%20study/Project/Text_Distance_Rust/textdistancerust/src/mlipns.rs) | Bounded mismatch iterative metric | `SimilarityMetric` | PASSED (10k) |
-| **Alignment** | `NeedlemanWunsch` | [`needleman_wunsch.rs`](file:///d:/my%20study/Project/Text_Distance_Rust/textdistancerust/src/needleman_wunsch.rs) | Global sequence alignment | `SimilarityMetric` | PASSED (10k) |
-| | `SmithWaterman` | [`smith_waterman.rs`](file:///d:/my%20study/Project/Text_Distance_Rust/textdistancerust/src/smith_waterman.rs) | Local sequence alignment | `SimilarityMetric` | PASSED (10k) |
-| | `Gotoh` | [`gotoh.rs`](file:///d:/my%20study/Project/Text_Distance_Rust/textdistancerust/src/gotoh.rs) | Alignment with affine gap penalties | `SimilarityMetric` | PASSED (10k) |
-| **Sequence** | `LcsSeq` | [`lcsseq.rs`](file:///d:/my%20study/Project/Text_Distance_Rust/textdistancerust/src/lcsseq.rs) | Longest common subsequence | `SimilarityMetric` | PASSED (10k) |
-| | `LcsStr` | [`lcsstr.rs`](file:///d:/my%20study/Project/Text_Distance_Rust/textdistancerust/src/lcsstr.rs) | Longest common substring | `SimilarityMetric` | PASSED (10k) |
-| | `RatcliffObershelp` | [`ratcliff_obershelp.rs`](file:///d:/my%20study/Project/Text_Distance_Rust/textdistancerust/src/ratcliff_obershelp.rs) | Gestalt pattern matching | `SimilarityMetric` | PASSED (10k) |
-| **Token** | `Jaccard` | [`jaccard.rs`](file:///d:/my%20study/Project/Text_Distance_Rust/textdistancerust/src/jaccard.rs) | Jaccard multiset / set similarity | `SimilarityMetric` | PASSED (10k) |
-| | `Overlap` | [`overlap.rs`](file:///d:/my%20study/Project/Text_Distance_Rust/textdistancerust/src/overlap.rs) | Overlap coefficient | `SimilarityMetric` | PASSED (10k) |
-| | `Cosine` | [`cosine.rs`](file:///d:/my%20study/Project/Text_Distance_Rust/textdistancerust/src/cosine.rs) | Cosine / Ochiai coefficient | `SimilarityMetric` | PASSED (10k) |
-| | `Tanimoto` | [`tanimoto.rs`](file:///d:/my%20study/Project/Text_Distance_Rust/textdistancerust/src/tanimoto.rs) | Logarithmic Tanimoto similarity | `SimilarityMetric` | PASSED (10k) |
-| | `Sorensen` | [`sorensen.rs`](file:///d:/my%20study/Project/Text_Distance_Rust/textdistancerust/src/sorensen.rs) | Sorensen-Dice coefficient | `SimilarityMetric` | PASSED (10k) |
-| | `Tversky` | [`tversky.rs`](file:///d:/my%20study/Project/Text_Distance_Rust/textdistancerust/src/tversky.rs) | Asymmetric Tversky index | `SimilarityMetric` | PASSED (10k) |
-| | `Bag` | [`bag.rs`](file:///d:/my%20study/Project/Text_Distance_Rust/textdistancerust/src/bag.rs) | Multiset difference distance | `DistanceMetric` | PASSED (10k) |
-| **Phonetic** | `MRA` | [`mra.rs`](file:///d:/my%20study/Project/Text_Distance_Rust/textdistancerust/src/mra.rs) | Match Rating Approach | `SimilarityMetric` | PASSED (10k) |
-| | `Editex` | [`editex.rs`](file:///d:/my%20study/Project/Text_Distance_Rust/textdistancerust/src/editex.rs) | Phonetic-group Editex distance | `DistanceMetric` | PASSED (10k) |
-| **Compression** | `RleNcd` | [`rlencd.rs`](file:///d:/my%20study/Project/Text_Distance_Rust/textdistancerust/src/rlencd.rs) | Run-Length Encoding NCD | `SimilarityMetric` | PASSED (10k) |
-| | `ArithNcd` | [`arith_ncd.rs`](file:///d:/my%20study/Project/Text_Distance_Rust/textdistancerust/src/arith_ncd.rs) | Arithmetic Coding NCD | `SimilarityMetric` | PASSED (10k) |
-| | `SqrtNCD` | [`sqrt_ncd.rs`](file:///d:/my%20study/Project/Text_Distance_Rust/textdistancerust/src/sqrt_ncd.rs) | Square-Root NCD | `SimilarityMetric` | PASSED (10k) |
+| **Simple** | `Identity` | [`identity.rs`](textdistancerust/src/identity.rs) | Exact sequence identity | `SimilarityMetric` | PASSED (10k) |
+| | `Length` | [`length.rs`](textdistancerust/src/length.rs) | Length difference metric | `DistanceMetric` | PASSED (10k) |
+| | `Prefix` | [`prefix.rs`](textdistancerust/src/prefix.rs) | Common prefix fraction | `SimilarityMetric` | PASSED (10k) |
+| | `Postfix` | [`postfix.rs`](textdistancerust/src/postfix.rs) | Common postfix fraction | `SimilarityMetric` | PASSED (10k) |
+| **Matrix** | `Matrix` | [`matrix.rs`](textdistancerust/src/matrix.rs) | Custom score matrix matching | `SimilarityMetric` | PASSED (10k) |
+| **Edit** | `Hamming` | [`hamming.rs`](textdistancerust/src/hamming.rs) | Positional mismatch count | `DistanceMetric` | PASSED (10k) |
+| | `Levenshtein` | [`levenshtein.rs`](textdistancerust/src/levenshtein.rs) | Minimum edit distance (ins/del/sub) | `DistanceMetric` | PASSED (10k) |
+| | `DamerauLevenshtein` | [`damerau_levenshtein.rs`](textdistancerust/src/damerau_levenshtein.rs) | OSA edit distance with transpositions | Both traits | PASSED (10k) |
+| | `Jaro` | [`jaro.rs`](textdistancerust/src/jaro.rs) | Jaro character-window metric | `SimilarityMetric` | PASSED (10k) |
+| | `JaroWinkler` | [`jaro_winkler.rs`](textdistancerust/src/jaro_winkler.rs) | Jaro with prefix scaling | `SimilarityMetric` | PASSED (10k) |
+| | `StrCmp95` | [`strcmp95.rs`](textdistancerust/src/strcmp95.rs) | Jaro-Winkler strcmp95 phonetic variant | `SimilarityMetric` | PASSED (10k) |
+| | `Mlipns` | [`mlipns.rs`](textdistancerust/src/mlipns.rs) | Bounded mismatch iterative metric | `SimilarityMetric` | PASSED (10k) |
+| **Alignment** | `NeedlemanWunsch` | [`needleman_wunsch.rs`](textdistancerust/src/needleman_wunsch.rs) | Global sequence alignment | `SimilarityMetric` | PASSED (10k) |
+| | `SmithWaterman` | [`smith_waterman.rs`](textdistancerust/src/smith_waterman.rs) | Local sequence alignment | `SimilarityMetric` | PASSED (10k) |
+| | `Gotoh` | [`gotoh.rs`](textdistancerust/src/gotoh.rs) | Alignment with affine gap penalties | `SimilarityMetric` | PASSED (10k) |
+| **Sequence** | `LcsSeq` | [`lcsseq.rs`](textdistancerust/src/lcsseq.rs) | Longest common subsequence | `SimilarityMetric` | PASSED (10k) |
+| | `LcsStr` | [`lcsstr.rs`](textdistancerust/src/lcsstr.rs) | Longest common substring | `SimilarityMetric` | PASSED (10k) |
+| | `RatcliffObershelp` | [`ratcliff_obershelp.rs`](textdistancerust/src/ratcliff_obershelp.rs) | Gestalt pattern matching | `SimilarityMetric` | PASSED (10k) |
+| **Token** | `Jaccard` | [`jaccard.rs`](textdistancerust/src/jaccard.rs) | Jaccard multiset / set similarity | `SimilarityMetric` | PASSED (10k) |
+| | `Overlap` | [`overlap.rs`](textdistancerust/src/overlap.rs) | Overlap coefficient | `SimilarityMetric` | PASSED (10k) |
+| | `Cosine` | [`cosine.rs`](textdistancerust/src/cosine.rs) | Cosine / Ochiai coefficient | `SimilarityMetric` | PASSED (10k) |
+| | `Tanimoto` | [`tanimoto.rs`](textdistancerust/src/tanimoto.rs) | Logarithmic Tanimoto similarity | `SimilarityMetric` | PASSED (10k) |
+| | `Sorensen` | [`sorensen.rs`](textdistancerust/src/sorensen.rs) | Sorensen-Dice coefficient | `SimilarityMetric` | PASSED (10k) |
+| | `Tversky` | [`tversky.rs`](textdistancerust/src/tversky.rs) | Asymmetric Tversky index | `SimilarityMetric` | PASSED (10k) |
+| | `Bag` | [`bag.rs`](textdistancerust/src/bag.rs) | Multiset difference distance | `DistanceMetric` | PASSED (10k) |
+| **Phonetic** | `MRA` | [`mra.rs`](textdistancerust/src/mra.rs) | Match Rating Approach | `SimilarityMetric` | PASSED (10k) |
+| | `Editex` | [`editex.rs`](textdistancerust/src/editex.rs) | Phonetic-group Editex distance | `DistanceMetric` | PASSED (10k) |
+| **Compression** | `RleNcd` | [`rlencd.rs`](textdistancerust/src/rlencd.rs) | Run-Length Encoding NCD | `SimilarityMetric` | PASSED (10k) |
+| | `ArithNcd` | [`arith_ncd.rs`](textdistancerust/src/arith_ncd.rs) | Arithmetic Coding NCD | `SimilarityMetric` | PASSED (10k) |
+| | `SqrtNCD` | [`sqrt_ncd.rs`](textdistancerust/src/sqrt_ncd.rs) | Square-Root NCD | `SimilarityMetric` | PASSED (10k) |
 
 ---
 
@@ -117,7 +117,7 @@ cargo test
 
 ## Differential Fuzz Harness
 
-The project includes a Python Hypothesis differential fuzz harness ([`fuzz-harness/fuzz_driver.py`](file:///d:/my%20study/Project/Text_Distance_Rust/fuzz-harness/fuzz_driver.py)) that streams randomized inputs to `textdistancerust-cli` via JSON-IPC over stdin/stdout.
+The project includes a Python Hypothesis differential fuzz harness ([`fuzz-harness/fuzz_driver.py`](fuzz-harness/fuzz_driver.py)) that streams randomized inputs to `textdistancerust-cli` via JSON-IPC over stdin/stdout.
 
 To execute differential fuzzing:
 ```bash

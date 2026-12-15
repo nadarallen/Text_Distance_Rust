@@ -12,9 +12,9 @@
 ## Key Features
 
 - **Strict Zero `unsafe` Policy**: Enforces `#![forbid(unsafe_code)]`.
-- **Zero Python Runtime Dependencies**: Runs natively as a pure Rust library ([`libtextdistancerust.rlib`](file:///d:/my%20study/Project/Text_Distance_Rust/textdistancerust/src/lib.rs)).
-- **Generic Sequence Traits**: Algorithms operate over generic slice sequences (`&[T]`) via [`DistanceMetric<T>`](file:///d:/my%20study/Project/Text_Distance_Rust/textdistancerust/src/traits.rs#L3-L22) and [`SimilarityMetric<T>`](file:///d:/my%20study/Project/Text_Distance_Rust/textdistancerust/src/traits.rs#L24-L47), preventing multi-byte UTF-8 boundary panics.
-- **Interactive CUI (`tdcli`)**: Includes an interactive command-line interface ([`src/bin/tdcli.rs`](file:///d:/my%20study/Project/Text_Distance_Rust/textdistancerust/src/bin/tdcli.rs)) with color tables and visual progress bars.
+- **Zero Python Runtime Dependencies**: Runs natively as a pure Rust library ([`libtextdistancerust.rlib`](./src/lib.rs)).
+- **Generic Sequence Traits**: Algorithms operate over generic slice sequences (`&[T]`) via [`DistanceMetric<T>`](./src/traits.rs#L3-L22) and [`SimilarityMetric<T>`](./src/traits.rs#L24-L47), preventing multi-byte UTF-8 boundary panics.
+- **Interactive CUI (`tdcli`)**: Includes an interactive command-line interface ([`src/bin/tdcli.rs`](./src/bin/tdcli.rs)) with color tables and visual progress bars.
 
 ---
 

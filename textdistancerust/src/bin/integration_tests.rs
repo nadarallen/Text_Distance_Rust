@@ -1,3 +1,4 @@
+#![forbid(unsafe_code)]
 // Integration tests for all textdistancerust algorithms
 // Tests known values with assertions to 1e-7 tolerance.
 
@@ -554,3 +555,7 @@ mod integration {
             m.distance(&cv("abc"), &cv("abcdef")).unwrap());
     }
 }
+
+// This binary exists only to host the `#[cfg(test)]` suite above (run via `cargo test`).
+// A no-op `main` lets `cargo build` succeed for all targets.
+fn main() {}

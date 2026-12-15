@@ -1,3 +1,4 @@
+#![forbid(unsafe_code)]
 // tdcli — Interactive CUI for textdistancerust (zero external deps)
 // Usage: tdcli <COMMAND> [ARGS...]
 //
